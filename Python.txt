@@ -1,0 +1,1188 @@
+Python
+
+- Solve complex problems in less time with fewer lines of code
+- Python is multi purpose language ( data analysis, ai/ml, web apps, automation, desktop application, testing)
+- High level
+- Cross platform ( python code can run on windows, Linux, mac book os)
+- Huge community
+- Large Ecosystem ( It has many dependencies )
+- Version python 2 ( legacy ) , python 3 ( future )
+
+[ JSON (javascript object notation) is a lightweight, text-based format used to store and exchange data between systems. It is designed to be both easy for humans to read and simple for machines to process. Although it originated from JS. It is language independent and works across almost all modern programming languages. 
+
+Example :
+
+{
+  "orderId": "ORD-123",
+  "customerName": "Alia Siana",
+  "items": [
+    {
+      "dish": "Paneer Tikka",
+      "quantity": 1,
+      "price": 280
+    },
+    {
+      "dish": "Garlic Naan",
+      "quantity": 2,
+      "price": 120
+    }
+  ]
+}
+
+Install Python
+
+1. install python.org
+2. check version of python by python3 --version 
+
+
+python interpreter 
+
+
+code for application : print("Hello World")
+
+for run application : python test.py
+
+extension : python 
+
+
+python peps (Python Enhancement Proposal) - PEPs are documents that describe proposed changes, new features, coding standards or guideines for python
+
+
+Language
+Implementation - Its program that understand the code and execute 
+
+In CPython, source code is compiled into bytecode, which is executed by the Python Virtual Machine.
+
+python -> cpython -> python bytecode -> python virtual machine -> binary code  
+
+- write python source code .py
+- cpython compiles it into bytecode
+- the python virtual machine executes that bytecode
+
+what is an expression?
+-> It is piece of code that produces a value
+ex: "*" * 4 = ****
+
+What is Syntax error?
+-> It is a kind of error that is due to bad syntax or bad grammar in the code.
+
+What does a linter do?
+-> It is a tool that checks our code for potential errors mostly in the category of syntactical Error
+
+
+Fundamental of Python
+
+Variables - 
+ex: student_count = 1000
+rating = 2.3
+is_published = True
+course_name = "Python programming"
+print(student_count, rating, is_published, course_name)
+
+
+message = """
+hjvhv
+hii
+bjbkj
+g
+"""
+
+len - return length 
+
+String
+
+course = "Python programming"
+print(len(course))
+print(course[0])
+print(course[-1])
+print(course[0:3])
+print(course[0:])
+print(course[:3])
+print(course[:])
+
+
+course1 = 'Python " programming'
+course2 = "python \"programming"
+course1 = 'Python \'programming'
+course2 = "python \n programming"
+print(course2)
+
+
+first = "Pune"
+last = "Maharashtra"
+
+full = f"{first}{last}"
+print(full)
+
+
+print(full.upper())
+print(full.lower())
+print(full.title()) #captalized first word at the word
+print(full.strip())
+print(full.rstrip())
+print(full.find("ha"))
+print(full.replace("M","R"))
+print("Python" in course)   # True
+print(course.startswith("  Py"))
+print(full.capitalize())
+
+
+Number
+
+x = 1
+y = 1.1
+z = 3 + 4j
+
+print(z.real)  # 3.0
+print(z.imag)  # 4.0
+print(type(z))
+
+
+import math
+
+print(round(2.9))
+print(abs(-2.9))
+
+type coversion
+
+x = input("x: ")
+print(type(x))
+y = int(x) + 1
+print(f"x: {x}, y: {y}")
+
+
+What are the primitive types in python?
+
+print(bool("")) #False
+print(bool("Hello")) #True
+print(bool("False")) #True
+
+
+conditional statement
+
+break: Stops the loop completely.
+continue: Skips the current iteration.
+pass: Does nothing; used as a placeholder.
+
+temp = 35
+if temp > 30:
+  print("it's warm")
+  print("Drink water")
+elif temp > 20:
+  print("It's nice")
+else:
+  print("It's cold")
+print("Done")
+
+loops 
+
+for number in range(3):
+    print("Attempt", number + 1, (number + 1) * ".")
+
+nested loop
+
+for x in range(5):
+  for y in range(3):
+      print(f"({x}, {y})")
+
+
+Iterable
+
+for x in "Python":
+   print(x)
+
+for x in [1,2,3,4,5]:
+    print(x)
+
+count = 0
+
+for x in range(1, 10):
+   if (x % 2) == 0:
+      count += 1
+      print(x)
+
+print(f" we have count of even number is {count}")
+
+
+Enumerate - Returns an index and its corresponding value
+
+ex:
+fruits = ["Apple", "Banana", "Mango"]
+
+for index,fruit in enumerate(fruits):
+    print(index, fruit)
+
+Zip - Combines multiple iterables element by element
+
+ex:
+names = ["Alice", "Bob", "Jhon"]
+ages = [25, 30, 28]
+
+for name, age in zip(names, ages):
+    print(name, age)
+
+these are useful when processing lists of documents and their metadata.
+
+
+
+List : Like a shopping list ( ordered items )
+
+num = 21
+has_card = True
+my_list = ["Python", 33, True, num, has_card]
+my_list[0]
+my_list.append("Nit") # add at end
+my_list.remove("Nit")
+my_list.insert(1, "NIT")
+print(my_list[1])
+
+
+Dictionaries :  It store data in key-value pairs. Think of them like a real dictionary where you look up a word 9key) to find its definition (value).
+Real world example: 
+Like a phone book ( name > number )     
+
+person = {
+   "name": "Alice",
+    "age": 25,
+    "city": "New York"
+}
+
+print(person["name"])
+print(person.keys())
+print(person.values())
+print(person.items())
+
+
+
+Tuples : Tuples are like lists, but they can't be changed once created. They're immutable (unchangeable) sequences.
+
+example: Like coordinates ( fixed values )
+
+
+empty = ()
+point = (93,5)
+colors = ("red", "green", "blue")
+
+
+
+Sets : Sets are collections that only store  unique values. They automatically removes duplicates
+
+example: Like a bag of unique items
+
+
+empty_set = set()
+
+numbers = {2,3,1,33,4}
+
+fruits = set(["apple","banana","orange"])
+
+scores = [80,90,30,90.33]
+unique_scores = set(scores)
+print(unique_scores)
+
+
+
+function - Functions are reusable block of code that do specific tasks. Instead of writing the same code multiple times, you write it once as a function and call it whenever needed.
+
+print() - It is function take inputs
+greet() - It is function doesn't take inputs
+
+Parameters - Pass data into your functions
+keyword arguments - call functions using parameter name for clarity
+
+
+--- function ---
+
+print() - Displays something on the screen
+return sends a value back from a function so you can reuse it.
+
+--
+def greet(first, last):
+    print("Hii")
+    print(f"hii {first} {last} ")
+
+greet("Chandrapur", "Maharashtra")
+
+--
+
+
+def get_Greeting(name):
+    return f"Hii {name}"
+
+message = get_Greeting("Rnt")
+
+file = open("content.txt", "w")
+file.write(message)
+
+
+Operators in Python
+Operators perform operations on variables and values.
+
+Types of operators:
+Operator type	Examples
+Arithmetic	+, -, *, /, %, //, **
+Comparison	==, !=, >, <, >=, <=
+Logical	and, or, not
+Assignment	=, +=, -=, *=
+Membership	in, not in
+Identity	is, is not
+
+Example:
+
+
+age = 25
+salary = 30000
+
+if age >= 18 and salary > 20000:
+    print("Eligible")
+
+
+External Tools 
+
+python has package for everything:
+
+web scrapping : Extract data from websites
+data analysis : Process spreadsheets and databases
+Al/ML : Build intelligent applications
+APIs : Connect to online services
+Automation : Control your computer
+
+
+Module: A single python file (like math.py)
+Package: A folder containing multiple modules
+Function: A reusable block of code (like print() or sqrt())
+Class: A blueprint for creating objects 
+
+Lambda: Small anonymous function
+scope:  Where a variable can be accessed
+
+Lambda - Creates a small anonymous function
+ex:
+square = lambda x: x * x
+print(square(5))
+
+Map - Applies a function to every element
+ex:
+numbers = [1,2,3,4]
+result = list(map(lambda x: x * 2, numbers))
+print(result)
+
+filter - Selects elements based on a condition
+ex:
+numbers = [1,2,3,4,5,6]
+result = list(filter(lambda x: x%2 == 0, numbers))
+print(result)
+
+
+Reduce - Combines elements into a single result.
+ex:
+from functols import reduce
+
+numbers = [1,2,3,4]
+result = reduce(lambad x,y: x+y, numbers)
+print(result)
+
+Importing modules and building 
+
+import random 
+
+number = random.randint(1, 10)
+choice = random.choice(["apple",banana","mango"])
+
+#date time
+from datetime import datetime, timezone, timedelta
+
+utc_time = datetime.now(timezone.utc)
+amsterdm = utc_time + timedelta(hours=2)
+print(amsterdm)
+
+
+# operating system
+import os
+current_dir = os.getcwd()
+print(current_dir)
+
+
+
+*args - Accepts multiple positional arguments
+**kwargs - Accepts multiple keyword arguments
+
+
+installing packages 
+
+pip install requests
+pip install pandas
+pip install requests pandas matplotlib
+
+API - Pull data from web services, An api ( application programming interface ) is like a waiter at a restaurant. You tell it what you want, and it brings you the data
+
+example:
+
+- connected to a real api
+- worked with dates and time
+- processed data with pandas
+- created a visualization
+- handled files and folders
+- saved your results
+
+import requests 
+from datatime import datetime, timedelta
+import panda as pd
+import matplotlib.pyplot as plt
+
+url = f"demo-api"
+
+response = requests.get(url)
+data = response.json()
+
+print(data)
+data.keys()
+
+#Extract the daily data
+daily_data = data['daily']
+
+# create a dataframe
+df = pd.DataFrame({
+   'date': daily_data['time'],
+
+})
+
+#Convert date strings to datetime
+df['date'] = pd.to_datetime(df['date'])
+print(df)
+
+plt.figure(figsize=(10, 6)),
+plt.plot(df['date'], df['max_temp'], marker='o
+
+
+
+-- important  --- 
+from scripts to program
+
+
+import os
+
+print("Current directory:", os.getcwd())
+
+#check if our data file exists
+data_path = "data/sales.csv"
+if os.path.exists(data_path):
+   print("Found {data_path}")
+else:
+   print(f" cannot find {data_path}")
+
+
+
+--- working with files - read, process and write data files -----------
+
+
+file handling - File handling allows python applications to create , read, update and delete files
+# Writing
+with open("data.txt", "w") as file:
+    file.write("Learning Python")
+
+# Reading
+with open("data.txt", "r") as file:
+    content = file.read()
+
+print(content)
+
+# Appending
+with open("data.txt", "a") as file:
+    file.write("\nLearning GenAI")
+
+
+
+csv - spreadsheet data from excel or databases
+json files - api responses and configuration data
+xml files - structured data from various systems
+text file - raw text for processing
+parquet files - efficient data storage format
+
+
+-------- Exception handling -----------
+- Exception handling allows applications to handle runtime error without unexpectedly terminating the program ( try , except, else, finally, raise)
+
+Error -
+different types of error are syntax error, TypeError, IndexError, KeyError, ImportError, reference error, etc
+
+-------- Error Handling ------------- 
+
+try:
+    result = 10 / 0
+
+except ZeroDivisionError as error:
+    print(f"Error: {error}")
+
+
+----- Classes --------
+
+Classes - A class is a blueprint of creating objects. Create your own data types
+- Attributes: what data the object stores
+- Methods: what the object can do
+
+what is object-oriented programming?
+OOP is a easy to organize code by grouping related data and function together. Instead of having separate variables and functions scattered around, you bundle them into objects
+
+without OOP: tools scattered everywhere
+with OOP: Tools organized in labeled compartments
+
+self - It refers to the current object. It's how an object keeps track of its own data
+
+instance/object - What you create from the class ( like a cake from the recipe )
+
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+   
+    def bark(self):
+        print("Bark!!")
+
+jerry =  Dog(name="Jerry", breed="Labrador")
+jerry.breed
+jerry.bark()
+
+
+------ Inheritance ---------
+
+- Inheritance lets you create new classes based on existing ones. The new class (child) gets everything from the parent class, plus can add its own stuff
+example:
+All dogs are animals ( dogs inherit from animals)
+Dogs have everything animals have, plus dog-specified things
+
+class Animal:
+      def __init__(self, name):
+          self.name = name
+   
+      def eat(self):
+          return f"{self.name} is eating"
+ 
+      def sleep(self):
+          return f"{self.name} is sleeping"
+
+#child class 
+class Dog(Animal):
+      def bark(self):
+          return f"{self.name} says woof!"
+
+my_dog = Dog("Buddy")
+my_dog2 = Dog(name="Max")
+
+print(my_dog)
+print(my_dog2)
+
+
+-- overriding method : Child classes can change how parent methods work
+
+functional programming - using functions to transform data 
+ex:
+def clean_text(text):
+          return text.strip().lower()
+
+def remove_punctuation(text):
+          return text.replace(".","").replace(",","")
+
+result = remove_punctuation(clean_text("  Hello, World,  ."))
+
+ 
+object-oriented programming - using classes to bundle data and behavior
+
+ex:
+
+
+
+Encapsulation : Keeping related data and methods together and controlling access to internal data
+
+Polymorphism : Different classes can provide their own implementations of the same method
+
+Abstraction : Hiding implementation details and exposing essential functionality
+
+Asynchronous Programming
+
+- Asynchronous Programming allows a program to perform other work while waiting for operations such as API requests, network calls, or database responses.
+
+Synchronouse ex:
+
+import time
+
+def task():
+    time.sleep(2)
+    print("Task completed")
+
+task()
+
+
+Asynchronouse ex:
+
+import asyncio
+
+async def task():
+    await asyncio.sleep(2)
+    print("Task completed")
+
+asyncio.run(task())
+
+-- Iterator and Generators ---------
+
+Iterator - An object that allows you to access elements one at a time
+Generator - A function that produces value one at a time using yield , rather than returning everything together 
+
+ex:
+
+def generate_number():
+    for number in range(5):
+        yield number
+
+    for num in generate_number():
+        print(num)
+
+
+Why learn this?
+Imagine processing a document containing 10000 paragraphs. You may not want to load and process everything at once. Generators help process data effieciently
+
+Decorators - A decorator add functionality to an existing function without changing its original implementation
+
+ex:
+
+def my_decorator(func):
+
+    def wrapper():
+        print("Before function")
+        func()
+        print("After function")
+  return wrapper
+
+
+@my_decorator
+def greet():
+   print("Hello")
+
+greet()
+
+
+
+
+
+Virtual Environments and Package Management
+Definition: A virtual environment creates an isolated Python environment for each project, so dependencies from different projects do not conflict.
+# Create environment
+python -m venv venv
+
+# Activate on Windows
+venv\Scripts\activate
+
+# Install packages
+pip install requests pandas
+
+# Save dependencies
+pip freeze > requirements.txt
+
+# Install dependencies from file
+pip install -r requirements.txt
+
+
+Also learn:
+- pip
+- requirements.txt
+- Package versions
+- .env files
+- Environment variables
+- .gitignore
+
+
+
+
+--- NumPy (Numerical Python) : is an open-source python library used for fast numerical computing, providing a high-performance multidimensional array object (ndarray) and tools to work with these arrays
+- It stores data in a continuous block of memory using a single data type.
+
+
+ex:
+
+import numpy as np
+
+numbers = np.array([10,20,30,40,50])
+
+added = numbers + 5
+multiplied = numbers * 2
+
+avg = np.mean(numbers)
+
+
+
+
+--- Pandas : is an open-source python library built on top of NumPy, designed for data manipulation, cleaning and analysis using easy to use tabular data structures.
+
+Its two primary data structures are:
+series: A single column of data (1-dimensional)
+DataFrame: A full table with rows and columns (2-dimensional)
+
+
+ex:
+
+import pandas as pd
+
+data = {
+    "Employee": ["Aarav", "Priya", "Rohan", "Sneha"],
+    "Department": ["IT", "HR", "IT", "Finance"],
+    "Salary": [75000, 60000, 82000, 70000]
+}
+
+
+# Convert into a pandas dataframe ( table)
+df = pd.DataFrame(data)
+
+# Filter only IT employees
+it_staff = df[df["Department"] == "IT"]
+
+# Add a 10% bonus column
+df["Bonus"] = df["Salary"] * 0.10
+
+print(df)
+
+
+
+------- Matplotlib : is a comprehensive, open-source python library used for creating static, animated, and interactive visualizations.
+Matplotlib turns that data into visual charts and graphs (like line plots, bar charts, scatter plots, and histogram)
+
+import matplotlib.pyplot as plt
+
+
+days = [1,2,3,4,5,6,7]
+views = [120,250,400,380,550,630, 340]
+
+#create a line plot with markers
+plt.plot(days, views, marker="o", color="blue", linestyle="-")
+
+
+plt.title("Daily views")
+plt.xlabel("Day")
+plt.ylabel("Total views")
+plt.grid(True)
+
+
+plt.show()
+
+
+
+------ Pydantic : is an open-source python library used for data validation, parsing, and settings management using standard python type notation 
+
+ex:
+
+from pydantic import BaseModel
+
+class User(BaseModel):
+    name: str
+    age: int
+    city: str
+
+user = User(
+    name="Mayuri",
+    age=24,
+    city="Pune"
+)
+
+print(user.name)
+
+
+1. Mutable and Immutable Data Types
+Definition: Mutable objects can be modified after creation, whereas immutable objects cannot be modified after creation.
+Mutable	Immutable
+List	     String
+Dictionary   Tuple
+Set	     Integer
+	     Float
+	     Boolean
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------------- Interview Question -----------------
+
+What is python?
+-> Python is a high-level, interpreted, general-purpose programming language known for its simple syntax and readability. It is used in web development, automation, data science, AI/ML, and application development
+
+What are the main features of Python?
+-> - Easy to learn and readable
+   - High-level programming language
+   - Dynamically typed.
+   - Cross-platform
+   - Object-oriented
+   - Large standard library
+
+Is Python compiled or interpreted?
+-> Python is commonly described as an interpreted language. In CPython, source code is first compiled into bytecode, which is executed by the Python Virtual Machine
+
+What is CPython?
+-> CPython is the standard and most widely used implementation of Python. It is written primarily in c.
+
+What is PEP 8?
+-> PEP 8 is the official python style guide. It provides recommendations for writing readable and consistent Python code.
+
+What is indentation in Python?
+-> Indentation defines code blocks instead of using curly braces
+
+What is a variable?
+-> A variable is a name that refers to an object in memory
+
+What is dynamic typing?
+-> Python determines the type of an object at runtime. You don't need to declare the variable's type explicitly.
+
+What is the difference between a keyword and an identifier?
+-> - Keyword: Reserved word with a predefined meaning, such as if ,for ,class
+   - Identifier: Name given to a variable, function, or class.
+
+What is the difference between a statement and an expression?
+-> - Expression produces a value.
+   - Statement performs an action
+
+ex:
+
+x = 10 + 20  # Statement containing an expression
+
+10 + 20      # Expression
+
+
+
+What are Python's built in data types?
+-> 
+Category	Types
+Numeric 	int, float, complex
+Boolean 	bool
+Text    	str
+Sequence 	list, tuple, range
+Mapping	        dict
+Set	        set, frozenset
+Binary  	bytes, bytearray, memoryview
+None    	NoneType
+
+
+What is the difference between mutable and immutable objects?
+-> Mutable objects can be modified after creation, whereas immutable objects cannot be modified in place.
+
+ex:
+- Mutable: list, dict, set.
+- Immutable: string, tuple, int, float, bool
+
+what is the difference between == and is?
+-> == compares values for equality
+  is checks whether two references point to same object
+
+
+a = [1, 2]
+b = [1, 2]
+
+print(a == b)  # True
+print(a is b)  # False
+
+
+What is type conversion?
+-> Converting a value from one data type to another.
+
+x = "100"
+y = int(x)
+
+print(y)
+print(type(y))
+
+
+What is type casting versus type coercion?
+-> - Type casting : Explicit conversion by the programmer
+   - Type coercion : Implicit conversion performed by Python in supported operations
+
+
+None - Represents the absence of a value
+
+
+What is the difference between type() and isinstance()?
+-> type() returns the exact object's type. isinstance() checks whether an object belongs to a type or its subclass.
+
+What is the difference between a list and a tuple?
+-> 
+
+List    	                      Tuple
+Mutable 	                      Immutable
+Uses [] 	                      Uses ()
+Supports item updates	              Does not support item updates
+Suitable for changing collections     Suitable for fixed collections
+
+
+What is a dictionary?
+-> A dictionary stores information in key-value pairs.
+
+Can dictionary keys be duplicated?
+-> No. Dictionary keys are unique. Assigning an existing key replaces its previous value
+
+What is a set?
+-> A set is an unordered collection of unique hashable elements
+
+What is the difference between a set and a frozenset?
+-> A set is mutable, while a frozenset is immutable
+
+
+What is difference between append() and extend()?
+-> 
+a = [1, 2]
+a.append([3, 4])
+print(a)  # [1, 2, [3, 4]]
+
+b = [1, 2]
+b.extend([3, 4])
+print(b)  # [1, 2, 3, 4]
+
+
+What are conditional statement?
+-> Conditional statements execute code depending on whether a condition is true or false.
+
+What is the difference between for and while loops?
+-> - for : Iterates over an iterable
+   - while : Continues while a condition is true
+
+What is the difference between break, continue and pass?
+-> 
+
+Keyword	     Purpose
+break	     Terminates the loop
+continue     Skips the current iteration
+pass	     Placeholder that performs no action
+
+What is the range() function?
+-> It generates a sequence of integers.
+
+What is an iterable()?
+-> An object that can return its elements one at a time, such as a list, tuple, string, or dict.
+
+What is enumerate()?
+-> It returns an index and corresponding value while iterating
+
+names = ["A", "B", "C"]
+
+for index, name in enumerate(names):
+    print(index, name)
+
+What is zip()?
+-> It combines corresponding elements from multiple iterables
+
+What is a function?
+-> A reusable block of code that performs a particular task.
+
+What is the difference between parameters and arguments?
+-> Parameters are variables defined in a function declaration
+   Arguments are actual values passed when calling the function
+
+What is the difference between return and print?
+-> print() displays information
+   return sends a result back to the caller
+
+What are default arguments?
+-> Arguments that have predefined values.
+
+What are keyword arguments?
+-> Argument passed using parameters names
+
+What are *args and **kwargs?
+-> *args : Accepts additional positional arguments
+   **kwargs : Accepts additional keyword arguments
+
+What is a lambda function?
+-> A small anonymous function
+
+What is self ?
+-> self refers to the current instance of a class. It is used to access instance attributes and methods.
+
+What is a constructor?
+-> __init__() initializes an object's attributes when an instance is created.
+
+What is method overriding?
+-> When a child class provides its own implementation of a method inherited from a parent class.
+
+What is method overloading?
+-> Method overloading means using same method name with different signatures. Python does not support traditional signature-based method overloading like java, but similar behavior can be achieved using default arguments, *args, and dispatch techniques.
+
+What is polymorphism?
+-> Different objects can respond to the same method call in different ways
+
+What is encapsulation?
+-> Combining data and methods in a class while controlling access to internal implementation details.
+
+What is abstraction?
+-> Hiding implementation details and exposing only essential functionality.
+
+What is difference between class method, static methods and instance methods?
+-> Instance method - works with object instance
+   Class method    - works with class using cls
+   Static method   - Utility method without automatic instance or  class argument
+
+What is super()?
+-> It provides a way to access methods from a parent class
+
+What is multiple inheritance?
+-> A class inherits from more than one parent class
+
+What is composition?
+-> Composition means creating complex objects by combining other objects
+
+What is an iterator?
+-> An iterator is an object implementing __iter__() and __next__()
+
+What is a generator?
+-> A generator produces values one at a time using yield, rather than storing all values in memory.
+
+What is the difference between yield and return?
+-> return : ends the function and returns a result
+   yield : produces a value and pauses the generator's execution
+
+What is a decorator?
+-> A decorator adds reusable functionality to an existing function or class without directly modifying its implementation.
+
+
+What is a closure?
+-> A closure is a function that remembers variables from its enclosing scope even after the outer function has finishing executing.
+
+
+What is a context manager?
+-> A context manager manages resource setup and cleanup, commonly through the with statement
+
+ex:
+
+with open("data.txt", "r") as file:
+    content = file.read()
+
+What are magic methods?
+-> Special methods with double underscores, such as __init__, __str__ , and __len__
+
+What is shallow copy versus deep copy?
+-> Shallow copy: Creates a new outer object ut retain references to nested objects.
+   Deep copy: Recursively copies nested objects
+
+ex:
+
+import copy
+
+original = [[1, 2], [3, 4]]
+
+shallow = copy.copy(original)
+deep = copy.deepcopy(original)
+
+What is the difference between del, remove() and pop()?
+-> del: Deletes an item or variable
+   remove: removes an item by value
+   pop:  removes and return an item
+
+What is garbage collection?
+-> Python automatically manages memory and reclaims object that are no longer reachable. CPython primarily uses reference counting along with cyclic garbage collection
+
+
+What is difference between multithreading and multiprocessing?
+-> 
+
+Multithreading	                Multiprocessing
+Multiple threads	        Multiple processes
+Share process memory	        Separate process memory
+Useful for I/O-bound tasks	Useful for CPU-bound tasks
+Lower overhead generally	Higher overhead generally
+
+
+
+What is asynchronous programming?
+-> It allow tasks to make progress while waiting for operations such as network or database calls
+
+What is difference between synchronous and asynchronous execution?
+-> Synchronous execution generally waits for one operation to finish before proceeding. Asynchronous execution can allow other work to progress during waits.
+
+
+what is an exception?
+-> An exception is an error or unexpected event that occurs during program execution
+
+
+What is try-except?
+-> It handles exception to prevent an application from terminating unexpectedly.
+
+What is finally?
+-> A block that executes whether an exception occurs or not, typically used for cleanup.
+
+What is raise?
+-> Raise explicitly triggers an exception
+
+What is __name__ == "__main++"?
+-> It checks whether a python file is being executed directly rather than imported as a module
+
+What is JSON serialization and deserialization?
+-> Serialization: Converting python objects into JSON
+   Deserialization: Converting JSON into Python objects
+
+ex:
+
+
+import json
+
+data = {"name": "Mayuri", "age": 24}
+
+# Serialization
+json_data = json.dumps(data)
+
+# Deserialization
+python_data = json.loads(json_data)
+
+print(python_data)
+
+
+
+What is difference between CSV and JSON?
+-> CSV represents  tabular data, whereas JSON supports nested structured data.
+
+
+What is an API?
+-> An API is an interface that allows different software applications to communicate
+
+What is REST API?
+-> REST is an architectural style for building network based APIs using resources and HTTP methods.
+
+
+What is authentication?
+-> Authentication verifies the identity of a user or application
+
+What is authorization?
+-> Authorization determines what an authenticated user or application is allowed to access.
+
+What is middleware?
+-> Middleware is code that processes requests and responses within an application's request-handling pipelines
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
