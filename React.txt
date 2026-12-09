@@ -1,0 +1,1045 @@
+Short Notes
+
+React - JS library used to build user interface and especially SPA, component based architecture , allowing developers to create reusable UI component
+Component - It is a reusable piece of UI. mainly functional component and class component ( older approaches )
+Props - Props are used to pass data from parent component to child component. Props are read only and should not be modified by the child
+State - State stores the data that change over time. When state changes, React re renders the component
+Hook - are special functions that let functional component use React features such as state, lifecycle behavior, context and refs
+useEffect - It is hook used to manage the component state
+useEffect - It is used for side effect such as api calls, event listeners, timers, updating documents
+          - No dependency arrays: it runs on every renders
+		  - Empty dependency arrays: it runs after initial mount
+		  - With dependency: runs after state changes
+Virtual DOM - lightweight js representation of actual DOM 
+           When state changes:
+           1. React creates a new Virtual DOM.
+           2. Compares it with the previous Virtual DOM.
+           3. Finds the differences.
+           4. Updates only necessary parts of the real DOM.
+           This improves UI update efficiency.
+JSX - It allows us to write HTML-like syntax inside JavaScript. JSX is converted into JS by tools such as Babel.
+Keys - Keys help react identify which items have changed, been added, or removed.
+Lifting state up - It means moving shared state to the closest common parent.
+Prop drilling - It occurs when props are passed through multiple components unnecessarily. Solutions includes - context API, zustand, redux toolkit
+Context API - It allows sharing data across component without manually passing props through every level, It good for small applications, theme, authentication, simple global state.
+Redux Toolkit - It is good for large applications, complex global state, multiple shared data sources
+useMemo - memoizes a calculated value to avoid unnecessary expensive calculations. Use it only when there is a real performance benefit.
+useCallback - memoizes a function. It is useful when passing callbacks to memorized child components.
+useLayoutEffect - It runs after react updates the DOM but before the browser paints the UI on the screen
+React.memo - It prevents unnecessary re-rendering of a component when its props have not changed.
+What causes a React component to re-render - a component can re-render when : state changes, props changes, context value changes, parent re-render.
+Controlled component - It is an input controlled by React state. React controls the input value.
+Uncontrolled component - It stores its value  in the DOM
+useRef - It is used to access DOM elements, stores values without causing re-render
+How do you prevent memory leaks during api calls - use AbortController , this cancels the request during cleanup
+React Router - It is used for client-side routing, It allows navigation without full page reloads
+<a> - usually causes a full page reload.
+<Link> - Client side navigation, for react SPA routing, Link is generally preferred
+code splitting - Code splitting divifes the application js into smaller chunks that can be loaded when needed, This improves initial loading performance
+Lazy loading - It means loading a component only when required
+How to optimize react performance
+- common techniques : React.memo, useMemo, useCallback, lazy loading, code splitting, pagination, virtualization, avoid unnecessarily state
+Reconciliation - It is react's process of comparing the previous and new virtual DOM to determine the minimum updates required in the actual DOM
+SPA - Single Page Application , The application loads the main page once and dynamically updates content without performing a complete page reload for every navigation
+CSR - The browser loads JS and renders the UI
+SSR - HTML is generated on the server before being send to the browser. Frameworks such as Next.js support SSR.
+BrowserRouter - clean URLs but server must be configured to return index.html for client-side routes.
+HashRouter - The hash isn't sent as part of the HTTP path, so it can avoid some server-side route fallback issues. This is particularly relevant because you've already encountered Tomcat refresh/404 issues.
+XSS - Cross site scripting when untrusted content is interpreted as executable script.
+CORS - controls whether a browser allows frontend JS from one origin to access resources from another origin
+Authentication - Who are you?
+Authorization - what are you allowed to do
+PUT - Usually replaces the resource representation 
+PATCH - Updates only specified fields 
+Debouncing - Delays a function until the user stops performing an action for a specified time
+
+
+-------------- JS --------------------
+
+JS - It is a programming language used to make websites interactive and dynamic, used for handling button clicks, form validation, api integration.
+ECMAScript - It has specifies features such as variable, functions,classes,promises,modules,arow function , async/await, js engines such as V8 (Chrome and node.js) implement ECMAScript features. Like ECMAScript as a rulebook and JavaScript as the language that follows that rulebook.
+- DOM, localStorage, fetch() and setTimeout() are APIs provided by the host environment, not core ECMAScript language features
+Data types - 8 commonly recognized data types
+ - primitive data type: string, number, Boolean, undefined, null, bigint,symbol
+ - Non-primitive data type: Object (includes arrays and functions as object types)
+
+Var - It has function scop, allowed re-declaration and re-assignment, It is hoisting 
+
+Let - Block scope, re-declaration is not allowed in same scope and allowed re-assignment , It is hoisted
+
+Const - Block scope, re-declaration and re-assignment is not allowed and it is hoisted 
+
+ex 
+var a = 10;
+var a = 20; // Allowed
+
+let b = 10;
+b = 20; // Allowed
+
+const c = 10;
+// c = 20; // TypeError
+
+console.log(a); // 20
+console.log(b); // 20
+console.log(c); // 10
+
+Undefined - A variable has been declared but not assigned a value
+Null - An intentional absence of a value
+dynamic typing - js is dynamically typed, meaning a variable can hold different data types at different times
+
+Type conversion -  Explicitly converting one data type into another
+Type coercion - Js automatically converts types during operations.
+
+== - compares after possible conversion, loose equality 
+=== -  compares type and value, strict equality
+
+NaN - means not a number, It represents an invalid numeric result.
+
+Break - terminates the loop
+Continue -  skips the current iteration and moves to the next iteration
+
+function - us a reusable block of code that performs a particular task
+
+Parameters: variables defined in the function declaration.
+Arguments: Actual values passed when calling the function
+
+Callback function - A callback is a function passed as an argument to another function and invoked by that function. ex: map(), filter(), setTimeout(), forEach()
+
+Higher Order Function - It accepts another function as an argument, or returns a function, map, filter and reduce are also HOF
+
+Pure function - pure function returns the same output for the same input, does not produce side effects, does not modify external variables.
+
+default parameter - It provides a fallback value when an argument is missing or undefined.
+
+rest Operator - Collects multiple values into an array
+spread Operator - Expands an iterable or object into individual elements or properties
+
+Closure - A closure occurs when an inner function remembers and can access variables from its outer function even after the outer function has finished executing.
+
+Recursion - A function calls itself until a stopping condition is reached. Always define a base condition to avoid infinite recursion.
+
+scope - determines where a variable can be accessed
+hoisting - it is js behavior of processing declarations before executing the code in their scope.
+
+Temporal Dead Zone (TDZ) - It is the period between entering a scope and initializing a let or const variable.
+
+lexical scope - It means variable access is determined by where a function is written in the code, not where it is called.
+ex:
+let name = "Global";
+
+function outer() {
+    let name = "Outer";
+
+    function inner() {
+        console.log(name);
+    }
+
+    return inner;
+}
+
+const result = outer();
+result(); // Outer
+
+inner() remembers the scope in which it was created.
+
+
+map() - Transforms every element , return an array
+filter() - Selects matching elements , return an array
+forEach() - Executes a function for every element
+
+reduce() - 
+find() - returns the first matching element or undefined
+filter() - returns an array containing all matching elements
+
+some() - return true if at least one element matches
+every() - return true only if all elements match.
+slice() - return a portion of an array without modifying the original array
+splice() - add, removes or replaces element in original array
+
+
+Object - an object stores information in key-value pairs.
+Shallow copy - copies the first level, but nested objects are still shared references.
+Deep copy - copies nested structures a well
+object reference - object are reference values. assigning one object variable to another copies the reference, not the object itself.
+
+Set - set stores unique values
+
+Template literals - Template literals use backticks and allow variables and expression inside strings
+
+this keyword - this refers to a value determined by how a function is called
+
+Normal function - 
+Arrow function - It inherits this from its surrounding lexical scope
+
+
+call() - calls immediately with individual arguments
+apply() - calls immediately with arguments in an array
+bind() - returns a new function with bound this
+
+Execution context - 
+Call Stack - The call stack tracks function execution using the Last In, First Out(LIFO) principle
+
+Synchronous js - synchronous code executes one statement at a time, in order.
+Asynchronous js - It allows certain operations to complete later without blocking the current execution flow
+Event loop - 
+Promise - A promise represents the eventual completion or failure of an asynchronous operation, It has three state pending, fulfilled, rejected
+
+then() - handles fulfilled results
+catch() - handles rejected results
+finally() - executes after settlement, regardless of outcome.
+
+Async/Await - It provides a cleaner way to write promise based asynchronous code, an async function always returns a promise
+
+callback hell - It happens when multiple nested callbacks make code difficult to read and maintain, we can improve this using promises or async/await
+
+setTimeout() - executes a callback once after a specified delay
+setInterval() - repeatedly executes a callback after specified interval
+
+DOM() - It represents an HTML document as tree of objects that js can access and manipulate
+
+event bubbling - It means an event starts from the target element and propagates upward through its ancestors.
+
+event delegation - It means adding event listener to apparent instead of adding listeners to every child
+
+preventDefault() - It prevents the browser's default behavior
+stopPropagation() - It stops the event from propagating further
+
+localStorage - It is lifetime until cleared, browser storage
+sessionStorage - It is lifetime until tab session ends, store in browser tab session, used for temporary tab data
+cookies - It configurable expiry, store in browser, used for sessions and authentication
+
+
+optional chaining - ?. allow safe access to nested properties, without optional chaining, accessing user.address.city would thro an error because address is undefined 
+
+javascript modules - it allow code to be separated into reusable files
+
+generator function - it can pause and resume its execution using yield
+
+prototype - js uses prototype-based inheritance, object can inherit properties and methods from other objects through their prototype chain
+
+ex:
+
+const user = {
+    greet() {
+        console.log("Hello");
+    }
+};
+
+const person = Object.create(user);
+
+person.name = "Mayuri";
+
+person.greet(); // Hello
+
+memorization - It is an optimization technique that stores previous results and reuses them when the same input is provided.
+
+throttling - Throttling limits how frequently a function can execute.
+
+garbage collection - It is the automatic process of identifying and reclaiming memory that is no longer reachable or needed, Js engines commonly use mark and sweep techniques.
+
+strict mode - It enables stricter parsing and error handling for certain problematic js behaviors 
+
+
+
+
+----------------- React Native ----------------
+
+React native - It is an open-source framework developed by Meta that allows developer to build android and ios mobile application using js or ts and react. 
+advantages of RN -
+     cross platform
+     code reused between android and ios
+     hot reloading/ fast refresh
+     reusable components
+     access to native device features
+     
+Expo - It is a framework and platform built around react native that simplifies mobile app development, It provide tools for - creating RN application , running apps on physical devices, accessing device features
+
+JSX - It stands for JSXML, It allows us to write UI structures using syntax similar to HTML inside JS
+
+
+View - A container used to arrange other components
+Text - used to display text.
+
+commonly used react native components - view(container), text(display text), image(display image), textInput ( user input), button (basic button), pressable ( handle touch interactions ), touchableOpacity ( touch interaction with opacity feedback ), scrollview ( scrollable content ), flatList ( efficient list rendering ) 
+
+
+ScrollView for small scrollable content and flatlist when displaying large datasets, because flatlist renders items efficiently
+
+SectionList - It is used to display grouped lists with section headers. ex: contacts grouped alphabetically under A,B,C.
+
+FlatList - It is a component for efficiently displaying a list of data.
+
+Button - Simple predefined button
+TouchableOpacity - Makes the component transparent when pressed
+Pressable - More flexible; supports pressed, hovered and focused interaction states.
+
+TextInput - It is used to collect user input, such as username, password, email or search text, important props - value, onChangeText, placeholder, securetextEntry, keyboardType, maxLength, multiline.
+
+SafeAreaView - It handling prevents content from overlapping with system UI such as notches, status bars and rounded screen corners.
+
+Modal - It displays content above the current screen, for example - confirmation dialogs, login popups, edit forma, success message
+
+ActivityIndicator - It displays a loading spinner while an operation is running, such as fetching API data. 
+
+
+elevation - It is an android specific style property used to create shadows. IOS uses shadow-related properties such as shadowColor, shadowOpacity,.etc.
+
+Navigation - A common approach is React navigation , it supports stack navigation, bottom tab navigation , drawer navigation , nested navigation 
+Deep Linking - It allows an application to open a specific screen through a URL
+
+
+
+
+
+
+
+
+
+----------------------- JS Important Topics -----------------------------
+
+
+
+JS Important Topics
+
+Rest / Spread Operator
+Destructing
+Pass by Value , Pass by Reference
+What is Hoisting
+Diff MAP and SET
+Diff MAP and ForEach [ map method is used to transform the elements of an array. Whereas forEach method is used to loop through the elements of an array.
+map method will return a new array with the transformed values. forEach method does not return a new array. map method can be used with other array methods like filter method. whereas forEach method cannot be used with other array methods as it does not return 
+any array. ]
+For in - Iterating object keys/indexes , Objects,index ,keys
+For of - Iterating values ,  string, arrays
+Find - It returns first element of an array
+FindIndex - It return the index of first element of an array
+Pure Function - Pure function is function which will return same output for same input. 
+In Pure function - Impure function is function which will return  inconsistent output for same arguments passed to the function
+Call() - call the function immediately , argument passed one by one 
+Apply() - same as call() method but argument are passed in an array [ In apply(), arguments are passed as an array because the method is designed to accept multiple arguments in a single collection. ]
+Bind() - Does not call function immediately , return new function
+Different ways to create object in javascript ?
+//1st way
+let obj1 = {
+    name:"heliiiiiiha",
+    sirname:"sharma"
+}
+console.log(obj1)
+
+//2nd way
+let obj2 = new Object();
+obj2.name = "rahul";
+obj2.sirname = "patil";
+
+console.log(obj2)
+
+//3rd way
+var car1 = Object.create(vehicle, carProps); //car1 is now a new object that inherits from vehicle.
+console.log("Object Create method way", car1);
+console.log(car1.wheels); // "4" (inherited from vehicle)
+console.log(car1.fuelType); // "Gasoline" (inherited from vehicle)
+console.log(car1.color); // "Green" (inherited from vehicle)
+
+//4thway
+function Person1() {}
+Person1.prototype.name = "Sudheer";
+var object = new Person1();
+console.log(object);
+
+Object.keys(): This will return the array of keys
+Object.values(): This will return the array of values
+Object.entries(): This will return array of [key,value] pairs.
+
+Prototype - If we want to add properties at later stage to a function which can be accessible across all the instances. Then we will be using prototype 
+function Student(){
+this.name = "Saikrishna",
+this.exp= "8"
+}
+Student.prototype.company = "Hexagon"
+let std1 = new Student();
+std1.exp = "9"
+let std2 = new Student();
+std2.exp = "10"
+console.log(std1);
+console.log(std2)
+
+IIFE - Immediate Invoked Function Expression , An IIFE is a function that runs immediately after it is created.
+
+(function () {
+   console.log("Hello");
+})();
+
+CORS (Cross Origin Resource Sharing) - It is a browser security feature that allows or restricts requests between different origins
+
+JavaScript - It is dynamically typed, it doesn't supports interfaces.
+TypeScript - It is Statically typed, it supports interfaces
+
+Authentication - It is the process of verifying who the user is.
+Authorization - It is the process of verifying what they have access to. what files and data users has access too
+
+null - If we assign null value to variable , it means it will not have any value
+undefined - means the variable has been declared but not assigned any value yet.
+
+
+
+slice() → copies portion
+let arr = [10, 20, 30, 40, 50];
+
+let result = arr.slice(1, 2);
+
+console.log(result); //[20, 30]
+console.log(arr); // [10, 40, 50]
+
+
+splice() → changes original array
+
+let arr = [10, 20, 50];
+
+arr.splice(2, 0, 30, 40);
+
+console.log(arr); // [10, 20, 30, 40, 50]
+
+setTimeOut() - executes once after delay 
+
+setTimeOut(function(){
+ console.log("Prints Hello after 2 seconds"},2000);
+// Logs message after 2 second
+
+setInterval() - execute repeatedly after fixed interval
+
+setInterval(function(){
+console.log("Prints Hello after every 2 seconds");
+},2000)
+
+Promises - Promises is an Object which handles async operation (operation takes time) (states: pending, resolved, reject)
+
+Async / await - It is internally used promises and cleaner syntax for handling promises. 
+
+Try / Catch - handles errors in async/await code.
+
+Synchronous - waits for task completion
+
+Asynchronous - continuous without waiting
+
+Promise.all:
+Will wait for all of the promises to resolve or any one of the promise 
+reject.
+ 
+Closure - A closure is created when an inner function remembers and accesses variables from its outer function even after the outer function has returned.
+function makeFunc() {
+  const name = "Mozilla";
+  function displayName() {
+    console.log(name);
+  }
+  return displayName;
+}
+
+const myFunc = makeFunc();
+myFunc();
+
+
+Lexical Scoping =>
+function init() {
+  var name = "Mozilla"; // name is a local variable created by init
+  function displayName() {
+    // displayName() is the inner function, that forms a closure
+    console.log(name); // use variable declared in the parent function
+  }
+  displayName();
+}
+init();
+
+
+Callbacks Functions - Callbacks is a function which is passed as argument to another function which can be executed later in the code.
+Higher Order Functions - A function which takes another function as an argument or returns a function as an output.
+
+function Print(){
+console.log("Print method");
+}
+function Hello(Print){
+console.log("Hello method")
+Print();
+}
+Hello(Print);
+Output:
+Hello method
+Print method 
+
+LocalStorage - stores persistent data with no expiration
+
+SessionStorage - stores temporary data for a single browser session/tab
+
+Cookies - Cookies are used to stored information about the  user in the webpages. It stored as key value pairs and hold 4kb of data.
+ex- document.cookie = "username=John Doe; expires=Thu, 18 Dec 2013 120000 
+UTC; path=/"
+
+this keyword - this keywords refers to the current object that is executing the function or method. It is used to access properties and method of the current object
+
+class User {
+
+   constructor(name){
+      this.name = name;
+   }
+
+}
+
+const u1 = new User("Mayuri");
+
+
+super() - It is used inside a child class to call the constructor or methods of the parent class.
+
+class Parent {
+
+   constructor(name){
+      this.name = name;
+   }
+
+}
+
+class Child extends Parent {
+
+   constructor(name, age){
+
+      super(name);
+
+      this.age = age;
+   }
+
+}
+
+extends enables a class to inherit properties and methods from another class.
+
+
+
+
+Interceptors - Interceptors are middleware functions that intercept and modify HTTP requests or responses globally before they are processed by the application or server.
+Without interceptors:
+
+Token must be added in every API manually.
+
+With interceptors:
+
+Added automatically globally.
+
+Shallow Copy - A shallow copy creates a new objects or array and copies the references of the original elements
+const user1 = {
+   name: "Mayuri",
+   address: {
+      city: "Pune"
+   }
+};
+
+const user2 = {...user1};
+
+user2.name = "Sai";
+
+user2.address.city = "Mumbai";
+
+console.log(user1);
+console.log(user2);
+
+Deep Copy - A deep copy creates a new object or array that has its own copies of the Properties of the original object.
+
+const user1 = {
+   name: "Mayuri",
+   address: {
+      city: "Pune"
+   }
+};
+
+const user2 = structuredClone(user1);
+
+user2.address.city = "Mumbai";
+
+console.log(user1.address.city);
+console.log(user2.address.city);
+
+
+
+Array Methods 
+toString(): returns array as a comma separated string.
+join(): same as toString but we can specify the separator. Eg: 
+[ˮaˮ,ˮbˮ,ˮcˮ].join(ˮ=ˮ) // a=b=c
+at(): returns element at specific index. Eg: [ˮayanˮ,ˮsaikrishnaˮ].at(1)
+pop(): removes the last element from an array.
+push(): adds new element to array at the end.
+shift(): removes the first element at the beginning and shifts all the 
+elements to lower index.
+unshift(): adds new element at beginning and moves other elements one 
+index further.
+concat(): creates new array by concatenating existing arrays.
+copyWithin(): copies array element to another position Eg: 
+[ˮaˮ,ˮbˮ,ˮcˮ].copyWithin(2,0)
+flat(): creates a new array with all the sub array elements
+fill(): will fill all the elements of an array from a start index ti an end index 
+with a stati value.
+arr.fill(value,start,end) ⇒ [1,23,46,58.fill(88,1,3  1,88,88,58]
+
+
+Different Types of errors
+
+syntaxt Error 
+Reference Error
+URI Error
+
+FetchAPI - It is a built-in browser API used to make HTTP requests asynchronously. It returns a Promise and is mainly used for communicating with servers or APIs.
+
+Axois - It is a third-party promise-based HTTP client used for making API requests in browsers and Node.js applications.
+
+ClearInterval() - It is used to stop the execution of a function that is repeatedly running unsing setInterval().
+
+let id = setInterval(() => {
+
+   console.log("Running");
+
+}, 1000);
+
+setTimeout(() => {
+
+   clearInterval(id);
+
+   console.log("Stopped");
+
+}, 5000);
+
+
+// Pass by value example
+let num = 10;
+function changeNum(value) {
+    value = 20;
+    console.log(value);  // Output: 20
+}
+changeNum(num);
+console.log(num);  // Output: 10
+
+// Pass by reference example
+let arr = [1, 2, 3];
+In Pass by reference, parameters passed as an arguments does not creates their 
+own copy. so any changes made inside the function will affect the original value.
+function addToArr(value) {
+    value.push(4);
+    console.log(value);  // Output: [1, 2, 3, 4]
+}
+addToArr(arr);
+console.log(arr);  // Output: [1, 2, 3, 4]
+
+
+
+
+var pokemon = {
+    firstname: 'Pika',
+    lastname: 'Chu ',
+    getPokeName: function() {
+        var fullname = this.firstname + ' ' + this.lastname;
+        return fullname;
+    }
+};
+
+var pokemonName = function() {
+    console.log(this.getPokeName() + 'I choose you!');
+};
+
+var logPokemon = pokemonName.bind(pokemon); // creates new object and binds pokemon. 'this' of pokemon === pokemon now
+
+logPokemon(); // 'Pika Chu I choose you!'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-------------- Deployment ----------------
+
+Deployment - Deployement is the process of moving an application from a developement environment to server or hosting environment where users can access it through a browser or API endpoint.
+
+for example , suppose we develop a React frontend and java spring boot backen. 
+  - React generates static production files.
+  - java generates a WAR or JAR package
+  - We transfer these files to a server
+  - We configue the server to run or serve the application
+  - Users access the application through a domain or IP address.
+
+Linux / Ubuntu - Linux is an operating system kernel, and Ubuntu is a Linux distribution that provides a complete operating system. Companies use Ubuntu and other Linux distributions to host applications, manage files, run processes, configure networking and maintain servers 
+
+Git - It is a distributed version control system
+
+Github - It is cloud-based platform for hoisting git reporsitories and collaborating with developers.
+
+Repository - A project tracked by git
+Staging - Choosing which changes to save
+Commit - A saved snaped snapshot of your code
+push - upload your commits to Github
+pull - download changes from Github
+clone - copy a project from github
+
+git --version
+
+Apache Tomcate -  Tomcat is an open-source Java Servlet container and web server. It provides the runtime envirnment required to execute java web applications that use Servlets and JSP.
+
+maven - build tool , it creates .war file for using this command mvn clean package
+
+
+.jar file - A .jar ( java Archive ) packages standard Java libraries or standalone apps ( like spring boot with an embedded server)
+
+.war file - A .war (web application archive) is specifically buil for web applications and includes web resources like JSPs, HTML, and web.xml, so it can be deployed onto an external server like Apache Tomcat
+
+
+Imporatant : MobaXterm is an SSH/SFTP client. It connects to an existing Ubuntu server. It does not itself create a virtual server. The VM must already exist, for example as an AWS EC2 instance or another provisioned machine.
+
+SSH - Stands for Secure Shell, It is a network protocol used to securely connect to remote machine and execute commands.
+for example : suppose your application is running on an Ubuntu server in AWS, you are working on your windows laptop. you need to 
+  - connect to Ubuntu
+  - access server files
+  - restart tomcat
+  - deploy a new application
+  - check application logs
+SSH allows you to perform all these activities remotely
+
+
+SCP - Stands for Secure Copy Protocol, It is used to securely transfer files between local and remote machine over SSH
+
+IP address - An IP address is a unique network address used to identify a device or server on a network
+
+Port - A port identifies a particular service or application running on a machine.
+
+Firewall - A firewall controls incoming and outgoing network traffic based on configured security rules
+
+DNS - DNS stands for Domain Name System. it converts domain names into IP addresses
+for example :  www.example.com -> 192.168.1.100
+
+SSL/TLS and HTTPS - HTTPS is HTTP communication secured using TLS. SSL is the older term commonaly used in conversation, modal deployements use TLS
+
+
+- How to deploy project  - react project 
+->
+
+1. Configue vite base path
+export default defineConfig({
+  plugins: [react()],
+  base : "/pnbmetlife_react/"
+})
+
+write basename inside the vite.config
+and change browserrouter to hashrouter in app.js file
+
+2. Transfer the generated files
+build the project by npm run build and rename it pnbmetlife_react/
+
+3. open mobex and create server by server name of ubuntu and password is Pass@123
+
+4.  Deploy to tomcat
+
+dragan drop the build file to cd /home/ubuntu/
+Commands -                                     sudo su or sudo -i 
+                                                           cd /home/ubuntu/
+			  cd /opt/tomcat/webapps/
+			  rm -rf pnbmetlife_react/
+			  cd /home/ubuntu/
+			  mv pnbmetlife_react/ /opt/tomcat/webapps/
+			  
+			  
+
+How to deploy java project 
+
+-> 
+Step1 : git pull
+Pull code from repository 
+ 
+Step 2:
+Create build using cmd
+mvn clean install
+ 
+Step 3 : move created war into webapps folder of tomcat 
+
+
+
+Nginx - Nginx is a high-performance web server that can also act as a reverse proxy and load balancer 
+explaination: Suppose your application contains :
+ - React frontend on port 3000
+ - Node.js backend on port 5000
+ - Java backedn on port 8080
+
+instead of exposing all these ports directly, Nginx can act as the single entry point.
+
+
+             Browser
+                 |
+                 ↓
+             NGINX
+                 |
+       -------------------
+       |          |               |
+       ↓         ↓               ↓
+React    Node.js   Tomcat
+ :3000    :5000     :8080
+
+[ A forward proxy sits between clients and the internet, wherease a reverse proxy sits between clients and backend servers. Ngnix is commonly used as a reverse proxy to route incoming requests to frontend or backend applications. ]
+
+
+PM2 - PM2 is a process manager for Node.js applications. It helps keep Node.js applications running in the background.
+
+jenkins - Jenkins is an automated server used to implement CI/CD pipelines.
+Explaination: Whenever you push code to Github, jenkins can automatically:
+ - Detect the code changes.
+ - Pull the latest source code
+ - Install dependencies
+ - Run test
+ - Build the application
+ - Deploy the application to a server
+
+Jenkinsfile - It is a text file that contains the pipeline definition. it is generally written using groovy-based jenkins pipeline syntax
+
+Docker - Docker is a platform used to package and run applications inside containers. A containers contains the application and its required dependecies ad runtime configuration.
+
+Why was Docker introduced?
+-> consider this situation:
+A developer build a Node.js application on their laptop, it works perfectly. but when the application is deployed to an Ubuntu production server, it fails.
+possible reasons:
+  - Different Node.js versions
+  - Missing dependecies
+  - Different operating system libraries
+  - Different configurations
+Docker helps solve environment consistency problems
+
+Docker image - is a read-only template used to create containers
+Docker Container - A container is a running instance of a Docker image
+
+[ Jenkins automates the deployement process, and Docker provides a consistent way to package and run the application ]
+
+
+Package applictions and their dependecies into containers.
+
+AWS - AWS stands for Amazon Web Services. It is a cloud computing platform that provides infrastructure and managed services over the internet.
+- instead of purchesing physical servers, companies can rent computing resources from AWS.
+
+Explaination :- Suppose a company wants to host its React and Java application. It needs server, storage, database, networking, security, monitoring -> AWS provides services for these requirements.
+
+It is a comprehensive cloud computing platform / rents out cirtual computers, databases, storage and networking over the internet.
+
+
+API Gateway - An API Gateway, configure the exact trusted frontend origins rather than allowing every origin indiscriminately.
+
+
+Load balancing - Load balancing distributes incoming traffic accross multiple backend servers. Suppose a website has three backend servers, instead of sending every request to one server, a load balancer distributes requests between them.
+
+
+ 
+Q1. What is the difference between a web server and an application server?
+
+A web server primarily handles HTTP requests and serves static content or proxies requests. An application server provides an environment for application logic. Tomcat is specifically a servlet container that can also serve HTTP requests.
+
+Q2. Why do we use Tomcat?
+
+Tomcat provides a runtime environment for Java web applications, manages servlets and processes incoming HTTP requests.
+
+Q3. Can we deploy React applications on Tomcat?
+
+Yes. React is a frontend JS library. When you run npm run build , vite generates optimized static files, generally inside the dist directory. these files can be copied into Tomcat's weapps directory. Tomcat serves the static files. It does not execute react
+-  Nginx can serve React static files directly without tomcat.
+
+Q4. Can we deploy Node.js on Tomcat?
+
+Not normally. Node.js applications require the Node.js runtime. We generally deploy them using Node.js, PM2, Docker or a cloud platform.
+
+Q5. What is Maven?
+
+Maven is a Java build automation and dependency management tool. It compiles source code, downloads dependencies, runs tests and packages applications into JAR or WAR files.
+
+Q6. What is PM2?
+
+PM2 is a process manager for Node.js applications. It helps keep applications running, restart them after crashes and manage logs.
+
+Q7. What is CI/CD?
+
+CI/CD automates the process of building, testing and deploying applications after developers push code changes.
+
+Q8. What is the difference between development and production environments?
+
+Development is used for coding and testing. Production is the live environment used by actual customers. Production requires secure configurations, performance optimization, logging and monitoring.
+
+Q9. What happens if Tomcat fails to start?
+
+I would check Tomcat logs, port conflicts, Java version, configuration files, memory settings and deployment errors.
+
+Q10. How do you troubleshoot a 404 after deployment?
+
+I would verify the context path, deployed folder/WAR name, frontend routing configuration, server logs and whether the requested resource exists.
+
+
+Q11.What happens when you put a .war file inside the webapps folder?
+
+Tomcat automatically detects the .war file, unpacks/extracts it into a folder with the same name, and deploys the application using that folder name as the URL context path.
+
+
+Q12.Why can't we deploy a Node.js app on Apache Tomcat?
+
+Tomcat is a java servlet container designed strictly to execute java bytecode. Node.js runs on the v8 javascript engine and acts as its own web server, so it runs directly on the operating system rather than inside a Java container
+
+Q13. Why you switched from BrowserRouter to hashRouter on Tomcat.
+
+When a user refreshes a page like /my-react/dashboard, Tomcat looks for a physical folder named dashboard and throws a 404 Error. HashRouter uses # (/#/dashboard), so the browser only asks Tomcat for index.html, and React handles the routing on the client side.
+
+
+Practical Task 4: Write a basic Nginx reverse proxy
+Suppose:
+- React frontend: Port 3000.
+- Node.js backend: Port 5000.
+Configure Nginx:
+
+server {
+    listen 80;
+
+    server_name example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000/;
+    }
+}
+
+
+Practical Task 5: Jenkins CI/CD pipeline
+Interviewer may ask:
+
+"Write a basic Jenkins pipeline to build a React application."
+
+You should be able to write:
+
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'YOUR_REPOSITORY_URL'
+            }
+        }
+
+        stage('Install') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'npm run build'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deployment started'
+            }
+        }
+    }
+}
+
+
+
+--------- Session Based Authentication (Stateful) --------------
+
+- User logs in with their credentials
+- Server verifies the credentials and creates a session
+- Session data is stored in Redis or a database
+- Browser receives a session ID through a cookie
+- Server validates the session on subsequent requests
+- Logout deletes the ssesion, revoking access.
+
+
+------- JWT-Based Authentication (Stateless) ----------------
+
+- User logs in with their credentials
+- Authentication server verifies the identity
+- Server generates and signs a JWT
+- Client sends the token with every API request
+- API services validate the signature and clais locally
+- Refresh tokens can renew expired access tokens.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------- Interview answer about deployement ---------------------
+Have you worked on deployment?
+
+Yes, I have practical exposure to application deployment. I have worked on deploying a React application on an Ubuntu server using Apache Tomcat.
+
+For the React application, I configured the Vite base path according to the deployment directory, generated the production build using `npm run build`, and transferred the generated files to the Tomcat webapps directory.
+
+I also worked with Java application deployment concepts, where we pull the latest source code from Git, generate a WAR package using Maven commands such as `mvn clean package`, and deploy the WAR file to Tomcat.
+
+I understand the basics of Linux commands, SSH connectivity, server directories and application logs. I am also learning Jenkins CI/CD, Docker, Nginx and AWS to understand automated production deployment.
+
+
+
+Have you worked with Jenkins?
+
+I understand the fundamentals of Jenkins and CI/CD pipelines. Jenkins is an automation server used to automate code checkout, dependency installation, application build, testing and deployment.
+
+I understand how a GitHub webhook can trigger a Jenkins pipeline and how a Jenkinsfile defines the different pipeline stages.
+
+I have been practising Jenkins pipeline configuration for React applications and exploring how Jenkins integrates with Linux servers, Docker and deployment environments.
+
+*My career journey
+
+I started my career as a Software Developer, where I worked for around one year on an examination-related application. I was part of a development team, where my responsibilities included understanding the existing application, fixing bugs and exploring different areas of development. During that time, I also started learning React because I wanted to improve my frontend development skills.
+
+After that, I joined another company as a React Developer Intern for six months. This was an important learning phase for me because I got the opportunity to go deeper into React, understand how applications are built and improve my practical coding skills.
+
+Currently, I am working as a Junior React Developer, where I have around one year of professional experience. I work on different projects as part of a team. My responsibilities include creating reusable components, integrating APIs, implementing WebSockets, building responsive websites and developing charts and graphs.
+
+One interesting project I worked on was a sensor-based application where I implemented real-time graphs. The data updates continuously, similar to the live charts we see on trending websites. Understanding how to display continuously changing data smoothly was a good learning experience for me.
+
+Along with React development, I have also explored Power Automate Desktop, where I worked on building a samll part of banking-related automation flow. This helped me understand how repetitive business processes can be automated.
+
+One challenge throughout my journey has been working with different projects, understanding existing code and learning new technologies based on project requirements. I try to overcome these challenges by exploring the code, debugging issues, learning from my teammates and implementing solutions step by step.
+
+I believe I have grown from having basic programming knowledge to contributing to real-world applications. I am still learning, and my goal is to become a strong developer who can independently understand problems and build reliable solutions.
+
+You have React development experience. Why are you looking for Generative AI Developer roles
+->
+
+I have 2.3+ years of professional experience as a React Developer, working on frontend development, REST API integration, dashboards and application development.
+
+Alongside my professional work, I have been expanding my skills into Generative AI, particularly Python, LLM integration, prompt engineering, RAG and AI-powered application development.
+
+I have also been working on practical projects to understand how AI can be integrated into real-world applications. I am now looking for an opportunity where I can combine my existing full-stack development knowledge with my growing Generative AI skills and contribute to building AI-powered applications.
+
+
+
+What should you tell the recruiter
+
+I have around 2.5 years of overall experience in software development, including 1 year as a Software Developer, 6 months of React development internship experience, and 1 year of professional experience as a Junior React Developer.
+
+My primary focus over the last 1.5 years has been React.js development, including frontend development, API integration, reusable components and dashboard development.
+
+
+
+

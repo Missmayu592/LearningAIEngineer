@@ -1,0 +1,585 @@
+AIM
+
+
+
+1. Python practical fundamentals
+   Start here
+   Practise functions, lists, dictionaries, loops, classes, modules, exception handling, JSON and API requests.
+2. LLM API practical
+   
+   Learn how to connect Python with an LLM API, send prompts, receive responses and manage API keys.
+3. RAG practical implementation
+   
+   Build a simple PDF question-answering application using document loading, chunking, embeddings, vector search and LLM responses.
+4. LangChain
+   
+   Learn how to connect LLMs, prompts, document loaders, retrievers, vector databases and tools using a framework.
+5. LangGraph
+   
+   Learn how to build stateful AI workflows using nodes, edges, conditional routing, state and persistence.
+6. MCP practical
+   
+   Create a simple MCP server and connect it to an AI client so the model can interact with external tools.
+
+
+
+
+2. What practical projects should you build?
+Don't start with complicated projects. Build these in sequence.
+
+Project 1: LLM Chatbot
+- Connect Python with an LLM API.
+- Send user prompts and display responses.
+- Experiment with temperature and system prompts.
+Concepts: Python, API, LLM, inference
+
+Project 2: Chat with PDF (RAG)
+- Upload a PDF document.
+- Extract and split document text into chunks.
+- Generate embeddings and store them in a vector database.
+- Retrieve relevant chunks and generate answers.
+Concepts: RAG, embeddings, vector database, retrieval
+
+Project 3: AI Research Assistant
+- Receive a user's research question.
+- Search for relevant information using tools.
+- Summarize results and generate an answer.
+- Use conditional workflows and state management.
+Concepts: LangChain, LangGraph, tools, agents
+
+Project 4: MCP Tool Integration
+- Create an MCP server.
+- Expose tools such as calculator or file search.
+- Connect an MCP client and invoke tools.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Yes! You can build an LLM chatbot without paying anything initially. You don't need a ChatGPT Plus subscription or any paid course to complete this project.
+
+Since you're learning Python and already have React development experience, I recommend building a chatbot with:
+- Python – Backend programming.
+- FastAPI – Create backend APIs.
+- Gemini API or a local LLM – Generate AI responses.
+- React – Frontend chatbot interface (we can add this after the Python backend works).
+- VS Code – Code editor.
+We'll build it like a real AI application, not just a Python script.
+1. Do you need to pay?
+Here are three options:
+Option	Cost	My recommendation
+Gemini API	Free tier with usage limits	Best to start
+OpenAI API	Usage-based paid API	Learn later
+Ollama (local LLM)	No API fee for local models	Good alternative
+
+Why I recommend Gemini API:
+- Google AI Studio offers free API access for eligible models.
+- You can generate responses using Python.
+- You don't need to purchase a subscription to get started.
+- You can monitor API usage and limits.
+The free tier has restrictions, and Google's pricing documentation notes that free-tier data may be used to improve its products. Avoid sending private or confidential information. 
+
+Google AI+1
+
+Important: ChatGPT subscription and OpenAI API billing are separate. Having ChatGPT Free or Plus does not automatically give you free OpenAI API usage. 
+
+OpenAI Help Center+1
+
+Useful links:
+- Google AI Studio – Get API key
+- Gemini API pricing
+- Download Ollama
+For this project, let's use Gemini API.
+2. Project: AI-powered LLM chatbot
+
+
+
+
+
+
+
+
+creative-tim.com
+
+
+AI Chat Assistant
+Beginner-friendly project
+Objective: Build an application where users enter questions and receive AI-generated answers.
+
+Features we'll implement:
+- Chat with an AI assistant.
+- Maintain conversation history.
+- Generate context-aware responses.
+- Clear chat history.
+- Handle API errors.
+- Display loading indicators.
+- Connect a React frontend to Python backend.
+
+3. Technology stack
+Technology	Purpose
+Python	Backend programming
+FastAPI	Backend REST API
+Gemini API	AI response generation
+Google Gen AI SDK	Connect Python to Gemini
+python-dotenv	Secure API key management
+React.js	Chatbot UI
+CSS / Tailwind	Styling
+
+4. Understand the application architecture
+Before writing code, understand how the components communicate.
+React Frontend
+
+User enters: "What is Python?"
+
+HTTP request / JSON response
+
+Python FastAPI Backend
+
+Receives prompt and calls Gemini
+
+API request / AI response
+
+Gemini LLM
+
+Processes input and generates response
+
+
+AI Response displayed in React
+
+
+The important thing to understand:
+1. React collects the user's message.
+2. React sends the message to FastAPI.
+3. FastAPI calls the Gemini API.
+4. Gemini generates a response.
+5. FastAPI returns the response to React.
+6. React displays it to the user.
+
+5. Step-by-step implementation from scratch
+We'll first build the Python backend and test it. After that, we'll connect React.
+Phase 1 – Backend setup
+Step 1: Create your project folder
+Open VS Code and create a folder named:
+ai-chatbot/
+
+
+Open the folder in VS Code.
+
+Open the VS Code terminal and execute:
+python --version
+
+
+Check that Python is installed.
+Step 2: Create a virtual environment
+A virtual environment keeps your project's Python dependencies separate from other projects.
+python -m venv venv
+
+
+Activate it:
+.\venv\Scripts\Activate.ps1
+
+
+If activation is successful, you'll see (venv) in your terminal.
+Step 3: Install required libraries
+Execute:
+pip install fastapi uvicorn google-genai python-dotenv
+
+
+Understand why we install each library:
+Library	Purpose
+fastapi	Creates backend APIs
+uvicorn	Runs the FastAPI server
+google-genai	Connects Python to Gemini
+python-dotenv	Reads API keys from .env
+
+Google's official Python SDK is google-genai. 
+
+Google AI+1
+
+Step 4: Generate your Gemini API key
+1. Open Google AI Studio.
+2. Sign in using your Google account.
+3. Open the API keys section.
+4. Create an API key.
+5. Copy the key and keep it private.
+
+
+
+
+
+
+
+
+zapier.com
+
+
+Don't share your API key publicly or paste it into React frontend code.
+Step 5: Create your project structure
+Create these files and folders:
+ai-chatbot/
+
+ venv/
+
+Virtual environment (automatically generated)
+
+ main.py
+
+Backend application
+
+ .env
+
+API key and model configuration
+
+ .gitignore
+
+Files excluded from Git
+
+ requirements.txt
+
+Project dependencies
+
+
+
+Step 6: Configure your .env file
+Open .env and add:
+GEMINI_API_KEY=your_actual_api_key
+GEMINI_MODEL=gemini-3.8-flash
+
+
+The model name is an example from Google's current getting-started documentation. If it isn't available to your API key, select an available model in AI Studio and update the value. 
+
+Google AI
+
+Why use .env?
+
+It keeps sensitive API credentials outside your Python source code.
+
+Now create .gitignore:
+venv/
+.env
+__pycache__/
+*.pyc
+
+
+Step 7: Create your first Python backend
+Open main.py and write:
+import osfrom dotenv import load_dotenvfrom fastapi import FastAPI, HTTPExceptionfrom fastapi.middleware.cors import CORSMiddlewarefrom pydantic import BaseModelfrom google import genai# Load environment variablesload_dotenv()# Read API configurationapi_key = os.getenv("GEMINI_API_KEY")model_name = os.getenv("GEMINI_MODEL")if not api_key or not model_name:    raise ValueError("Gemini API configuration is missing")# Initialize Gemini clientclient = genai.Client(api_key=api_key)# Create FastAPI applicationapp = FastAPI(title="AI Chatbot API")# Allow React frontend to communicate with backendapp.add_middleware(
+
+
+
+Step 8: Understand the code
+Don't just copy the code. Understand what each section does.
+Code	What it does
+load_dotenv()	Loads environment variables.
+genai.Client()	Initializes the Gemini API client.
+FastAPI()	Creates your backend application.
+BaseModel	Defines the expected request structure.
+'@app.get("/")	Creates a GET endpoint.
+'@app.post("/chat")	Creates a POST endpoint.
+generate_content()	Sends a prompt to Gemini and generates a response.
+response.text	Extracts the generated text.
+HTTPException	Returns an HTTP error if generation fails.
+
+The important line is:
+response = client.models.generate_content(    model=model_name,    contents=request.message)
+
+
+
+This is where your Python application communicates with the LLM.
+Step 9: Run your backend
+In the terminal:
+uvicorn main:app --reload
+
+
+You should see a message indicating that the server is running at:
+http://127.0.0.1:8000
+
+
+Open this URL in your browser:
+Open your backendExpected output:
+{
+  "message": "AI Chatbot Backend is running"
+}
+
+
+Step 10: Test your AI chatbot API
+FastAPI provides interactive API documentation.
+
+Open:
+Open Swagger API documentationFollow these steps:
+1. Find the POST /chat endpoint.
+2. Click Try it out.
+3. Enter:
+{
+  "message": "Explain Python in simple words"
+}
+
+
+4. Click Execute.
+5. Wait for Gemini to generate the response.
+Expected response structure:
+{
+  "user_message": "Explain Python in simple words",
+  "ai_response": "Python is a high-level programming language..."
+}
+
+
+Phase 1 complete
+At this point, you have a working Python backend that communicates with a real LLM.
+
+6. Phase 2 – Build the React chatbot frontend
+Now we'll connect your existing React skills to the Python backend.
+Step 11: Create React application
+Open another terminal in the parent directory:
+npm create vite@latest frontend -- --template react
+
+
+Then:
+cd frontend
+npm install
+npm run dev
+
+
+Your React application will run at:
+http://localhost:5173
+
+
+Step 12: Create chatbot UI
+Open frontend/src/App.jsx and replace its contents:
+
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [message, setMessage] = useState("");
+  const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const sendMessage = async () => {
+    if (!message.trim() || loading) return;
+
+    const userMessage = message;
+    setMessage("");
+
+    setMessages((prev) => [
+      ...prev,
+      { role: "user", content: userMessage },
+    ]);
+
+    setLoading(true);
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: userMessage,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Request failed");
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: data.ai_response },
+      ]);
+
+    } catch (error) {
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: error.message },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="chat-container">
+      <h1>AI Chat Assistant</h1>
+
+      <div className="chat-messages">
+        {messages.map((item, index) => (
+          <div key={index} className={item.role}>
+            <strong>{item.role === "user" ? "You" : "AI"}:</strong>
+            <p>{item.content}</p>
+          </div>
+        ))}
+
+        {loading && <p>AI is thinking...</p>}
+      </div>
+
+      <div className="chat-input">
+        <input
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") sendMessage();
+          }}
+          placeholder="Ask anything..."
+        />
+
+        <button onClick={sendMessage} disabled={loading}>
+          Send
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+
+
+Step 13: Add basic CSS
+Open frontend/src/App.css:
+
+.chat-container {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.chat-messages {
+  height: 450px;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.user {
+  background: #e3f0ff;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+.assistant {
+  background: #f1f1f1;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.chat-input button {
+  padding: 12px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+
+Now run both applications:
+- Python backend: port 8000.
+- React frontend: port 5173.
+You should be able to enter a question in React and see the Gemini response.
+7. Phase 3 – Upgrade it into a proper AI chatbot
+Your first version is a basic prompt-response application. To make it a stronger AI project, add these features in order.
+Feature	What you will learn
+Conversation history	How LLMs maintain context across messages
+System prompts	How to define AI assistant behavior
+Chat reset	Managing frontend and backend state
+Streaming responses	Displaying tokens as they arrive
+Error handling	Handling API limits and failures
+Multiple chat sessions	Managing separate conversations
+Database integration	Storing previous conversations
+Token usage tracking	Understanding API consumption
+
+One important limitation in our current code: Each request sends only the latest message to Gemini. The model doesn't automatically remember previous messages. We'll implement conversation history next.
+8. Your complete project roadmap
+AI Chat Assistant – Development checklist
+Project progress
+
+0/10
+
+
+
+Backend
+[ ] Create Python virtual environment
+[ ] Connect Gemini API
+[ ] Create FastAPI endpoints
+[ ] Test API using Swagger
+
+Frontend
+[ ] Build React chatbot interface
+
+Integration
+[ ] Connect React with FastAPI
+
+Advanced
+[ ] Implement conversation history
+[ ] Add system prompts and streaming
+[ ] Store conversations in database
+
+Final
+[ ] Test and deploy application
+
+
+9. What will you learn from this project?
+Once you complete this application, you will understand the practical relationship between:
+- Python and LLM APIs.
+- Prompt engineering and inference.
+- FastAPI and backend integration.
+- React and AI application development.
+- Conversation history and context windows.
+- Token usage and API limitations.
+Then we can upgrade this same application using LangChain, RAG and eventually LangGraph.
+
+My suggestion: Don't add LangChain immediately. First understand how to call an LLM API directly using Python. This will help you understand what LangChain is actually simplifying.
+
+10. Let's start building it together
+I suggest we follow an interactive learning approach: I'll explain one step, you implement it, share your code or error, and then we'll move to the next step.
+
+Your first task:
+Start here
+Day 1 – Environment setup
+- [ ] Create ai-chatbot folder.
+- [ ] Open it in VS Code.
+- [ ] Create Python virtual environment.
+- [ ] Activate the virtual environment.
+- [ ] Install the required packages.
+- [ ] Generate Gemini API key.
+Expected result: Your Python environment is ready to communicate with an LLM.
+
+One question before we proceed: Have you already installed Python and VS Code on your Windows laptop, or should we start with their installation too?

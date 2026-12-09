@@ -1,0 +1,24 @@
+How to deploy project 
+
+
+1. export default defineConfig({
+  plugins: [react()],
+  base : "/pnbmetlife_react/"
+})
+
+write basename inside the vite.config
+and chnage browserrouter to hashrouter in app.js file
+
+2. build the project by npm run build and rename it pnbmetlife_react/
+
+3. open mobex and create server by server name of ubuntu and password is Pass@123
+
+4. dragan drop the build file to cd /home/ubuntu/
+Commands - sudo su 
+              cd /home/ubuntu/
+			  cd /opt/tomcat/webapps/
+			  rm -rf pnbmetlife_react/
+			  cd /home/ubuntu/
+			  mv /pnbmetlife_react/ /opt/tomcat/webapps/
+			  
+			  
